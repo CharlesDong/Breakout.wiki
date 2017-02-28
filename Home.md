@@ -25,4 +25,4 @@ This wiki is mainly a tutorial about how to implement this game on your own, not
 10. Render text
 
 # About
-Maybe you have already found out, this tutorial is similar to LearnOpenGL (see https://learnopengl.com/). It's true. I like the tutorials on LearnOpenGL. Among all the OpenGL tutorials, I like the ones on LearnOpenGL best. But some of the code doesn't look so good, and I think I can write better code than LearnOpenGL. So I decided to rewrite the Breakout (2D game) episode on LearnOpenGL.
+Maybe you have already found out, this tutorial is similar to LearnOpenGL (see https://learnopengl.com/). It's true. I like the tutorials on LearnOpenGL. Among all the OpenGL tutorials, I like the ones on LearnOpenGL best. There's also a Breakout (2D game) tutorial on it. But the Breakout code on it doesn't look so good, so I want to rewrite and optimize the code. That's why I started this tutorial.

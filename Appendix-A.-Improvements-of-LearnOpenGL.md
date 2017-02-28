@@ -1,6 +1,6 @@
 Like I said before, there's already a Breakout (2D game) tutorial on LearnOpenGL (https://learnopengl.com). So why I rewrite it? That's because the Breakout code on LearnOpenGL has lots of places to improve. Here are some places.
 
-Sorry to Joey, the author of LearnOpenGL.
+Sorry to Joey de Vries, the author of LearnOpenGL.
 
 ## 1. Naming
 
@@ -47,7 +47,7 @@ I'm sure variable names such as `Internal_Format`, `Image_Format` are not good a
 
 ## 2. Class member accessibility
 
-Maybe you have found it out already, lots of class members have 'public' as their accessibility. Take the Game class for example:
+Maybe you have found it out already, lots of class members have 'public' as their accessibility. Take the `Game` class for example:
 
 ```c++
 class Game
@@ -68,4 +68,16 @@ public:
 };
 ```
 
-See? The class members `State`, `Keys`, `Width` and `Height` are 'public'. If you know a little about object-oriented programming (OOP) you'll know that class members should be 'private' and provide some methods to get these members, because class is used to encapsulate data! Set all members to 'public' is anti-OO!
+See? The class members `State`, `Keys`, `Width` and `Height` are 'public'. If you know a little about object-oriented programming (OOP) you'll know that class members should be 'private' and provide some methods to get these members, because class is used to encapsulate data! Set all members to 'public' is against the whole idea of OOP!
+
+## 3. Passing extra arguments
+
+I found that the Breakout code on LearnOpenGL passes extra arguments. Take `ParticleGenerator` for example:
+```c++
+class ParticleGenerator
+{
+public:
+    ParticleGenerator(Shader shader, Texture2D texture, GLuint amount);
+    ...
+};
+```

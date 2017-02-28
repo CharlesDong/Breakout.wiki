@@ -8,16 +8,14 @@ Sorry to Joey, the author of LearnOpenGL.
 class Game
 {
 public:
-        // Game state
         GameState  State;	
         GLboolean  Keys[1024];
         GLuint	   Width, Height;
-        // Constructor/Destructor
+
         Game(GLuint width, GLuint height);
         ~Game();
-        // Initialize game state (load all shaders/textures/levels)
+
         void Init();
-        // GameLoop
         void ProcessInput(GLfloat dt);
         void Update(GLfloat dt);
         void Render();
@@ -47,4 +45,27 @@ public:
 
 I'm sure variable names such as `Internal_Format`, `Image_Format` are not good at all.
 
-## 2. 
+## 2. Class member accessibility
+
+Maybe you have found it out already, lots of class members have 'public' as their accessibility. Take the Game class for example:
+
+```c++
+class Game
+{
+public:
+        GameState  State;	
+        GLboolean  Keys[1024];
+        GLuint	   Width, Height;
+
+        Game(GLuint width, GLuint height);
+        ~Game();
+
+        void Init();
+
+        void ProcessInput(GLfloat dt);
+        void Update(GLfloat dt);
+        void Render();
+};
+```
+
+See? The class members `State`, `Keys`, `Width` and `Height` are 'public'. If you know a little about object-oriented programming (OOP) you'll know that class members should be 'private' and provide some methods to get these members, because class is used to encapsulate data! Set all members to 'public' is anti-OO!

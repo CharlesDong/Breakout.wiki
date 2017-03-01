@@ -22,7 +22,7 @@ public:
 };
 ```
 
-The naming is not good. Usually a variable or function name will start with a lowercase letter, but here they all start with uppercase letter! Maybe you'll say that some people (e.g. Microsoft and GLM) uses this style, but what about this?
+The naming is not good. Usually a variable or a function name will start with a lowercase letter, but here they all start with uppercase letter! Maybe you'll say that some people (e.g. Microsoft and GLM) uses this style, but what about this?
 
 ```c++
 class Texture2D
@@ -36,10 +36,7 @@ public:
     GLuint Wrap_T;
     GLuint Filter_Min;
     GLuint Filter_Max;
-    
-    Texture2D();
-    void Generate(GLuint width, GLuint height, unsigned char* data);
-    void Bind() const;
+    ...
 };
 ```
 
@@ -59,12 +56,7 @@ public:
 
         Game(GLuint width, GLuint height);
         ~Game();
-
-        void Init();
-
-        void ProcessInput(GLfloat dt);
-        void Update(GLfloat dt);
-        void Render();
+...
 };
 ```
 
@@ -72,7 +64,8 @@ See? The class members `State`, `Keys`, `Width` and `Height` are 'public'. If yo
 
 ## 3. Passing extra arguments
 
-I found that the Breakout code on LearnOpenGL passes extra arguments. Take `ParticleGenerator` for example:
+I found that the Breakout code on LearnOpenGL passes extra arguments. Take `ParticleGenerator` for example. The following is part of the `ParticleGenerator` class definition:
+
 ```c++
 class ParticleGenerator
 {
@@ -81,3 +74,167 @@ public:
     ...
 };
 ```
+
+And in `Game::Init()`:
+
+```c++
+Particles = new ParticleGenerator(
+    ResourceManager::GetShader("particle"), 
+    ResourceManager::GetTexture("particle"), 
+    500);
+```
+
+The `amount` parameter is extra since the particle amount is fixed (500). If it's fixed, it can be directly set in the constructor of `ParticleGenerator`.
+
+And this (in `Game::Render()`):
+
+```c++
+Effects->Render(glfwGetTime());
+```
+
+Passing the current time is extra too. You can directly call `glfwGetTime()` in `PostProcessor::Render()`!
+
+## 4. Passing objects by value
+
+```c++
+class BallObject : public GameObject
+{
+public:
+    GLfloat   Radius;
+    GLboolean Stuck;
+    
+    BallObject();
+    BallObject(glm::vec2 pos, GLfloat radius, glm::vec2 velocity, Texture2D sprite);
+
+    glm::vec2 Move(GLfloat dt, GLuint window_width);
+    
+    void      Reset(glm::vec2 position, glm::vec2 velocity);
+};
+```
+
+If you learned a bit about C++ classes, you'll know that when passing an object it's recommanded to pass it by reference, not by value. If you pass an object by value, C++ will construct a new object that equals to the object you want to pass, and pass the new object. This will waste some time. But if you pass an object by reference C++ will directly pass the object itself!
+
+But thanks, today (Mar 1, 2017) when I read the LearnOpenGL Breakout tutorial, I found there aren't many problems like this. I thought maybe the author (Joey) had realized this problem. That's good.
+
+## 5. Not using 'const' qualifier on class methods
+
+The following is the `Shader` class definition:
+
+```c++
+class Shader
+{
+public:
+    GLuint ID; 
+    
+    Shader() { }
+    Shader  &Use();
+    
+    void    Compile(const GLchar *vertexSource, const GLchar *fragmentSource, const GLchar *geometrySource = nullptr);
+    
+    void    SetFloat    (const GLchar *name, GLfloat value, GLboolean useShader = false);
+    void    SetInteger  (const GLchar *name, GLint value, GLboolean useShader = false);
+    void    SetVector2f (const GLchar *name, GLfloat x, GLfloat y, GLboolean useShader = false);
+    void    SetVector2f (const GLchar *name, const glm::vec2 &value, GLboolean useShader = false);
+    void    SetVector3f (const GLchar *name, GLfloat x, GLfloat y, GLfloat z, GLboolean useShader = false);
+    void    SetVector3f (const GLchar *name, const glm::vec3 &value, GLboolean useShader = false);
+    void    SetVector4f (const GLchar *name, GLfloat x, GLfloat y, GLfloat z, GLfloat w, GLboolean useShader = false);
+    void    SetVector4f (const GLchar *name, const glm::vec4 &value, GLboolean useShader = false);
+    void    SetMatrix4  (const GLchar *name, const glm::mat4 &matrix, GLboolean useShader = false);
+private:
+    void    checkCompileErrors(GLuint object, std::string type); 
+};
+```
+
+In this class, there's only an `ID` member, and only `Compile()` needs to change the value of `ID`. So the rest of the methods should add the `const` qualifier, because they don't need to change the value of `ID`!
+
+## 6. Memory wasting
+
+The author used a collection of `GameObject` to store the brick data. So what's `GameObject`'s definition?
+
+```c++
+class GameObject
+{
+public:
+    glm::vec2   Position, Size, Velocity;
+    glm::vec3   Color;
+    GLfloat     Rotation;
+    GLboolean   IsSolid;
+    GLboolean   Destroyed;
+
+    Texture2D   Sprite;	
+
+    GameObject();
+    GameObject(glm::vec2 pos, glm::vec2 size, Texture2D sprite, glm::vec3 color = glm::vec3(1.0f), glm::vec2 velocity = glm::vec2(0.0f, 0.0f));
+
+    virtual void Draw(SpriteRenderer &renderer);
+};
+```
+
+See, too much memory is wasted! If I'm the author I will define another class to store the brick data, like this:
+
+```c++
+class Brick
+{
+private:
+    int id; // maybe even other smaller types, like 'char'
+    bool destroyed;
+    // methods to query infomation by brick ID
+    glm::vec3 getColor() const;
+    ...
+public:
+    Brick(int id);
+    void draw(const SpriteRenderer & renderer) const;
+    ...
+};
+```
+
+Actually, the author wants to use `GameObject` to represent any object in the game. But to a brick that's too much. `Velocity` and `Rotation` is extra. Every brick has the same `Size`, so `Size` is extra. You can directly get the `Color` and `Sprite` from its ID (a destroyed block's ID is 0, a solid block's ID is 1, and so on), so they're extra. `IsSolid` and `Destroyed` are also extra... Finally, `Size` is extra too.
+
+Almost everything is extra! It seems like only a brick ID is needed.
+
+Another example is the `Keys` array in the `Game` class:
+
+```c++
+class Game
+{
+public:
+    ...
+    GLboolean Keys[1024];
+    ...
+};
+```
+
+First, if you opened the GLFW 3 header some day (for any purpose, e.g. 'for fun'), you will find there's a constant called `GLFW_KEY_LAST` in it:
+
+```c++
+#define GLFW_KEY_LAST GLFW_KEY_MENU
+```
+
+What's the value of `GLFW_KEY_MENU`?
+
+```c++
+#define GLFW_KEY_MENU 348
+```
+
+So, only a size of 349 is needed! Also there's no need to store this array, because GLFW has already stores it for you. You can directly use the `glfwGetKey()` function to know if a key is pressed by the following code:
+
+```c++
+if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) // if Escape key is pressed
+{
+    // do something
+}
+```
+
+## 8. Overusing of OpenGL types
+
+I found that the author likes to use OpenGL types instead of C++ types even though it's not needed. So when it's needed? I think if you need to pass a variable to an OpenGL function, then this variable should be declared as some OpenGL type. Otherwise, declare it with C++ types!
+
+I don't want to list any code now, you can find a lot examples in the previous code. For example, the `amount` parameter of `ParticleGenerator`'s constructor, the `Keys` array of `Game` class, the `Stuck` member of `Ball` class...
+
+Also I want to say, `GLboolean` is not a typedef of `bool`, but a typedef of `char`, since there's no `bool` in C (OpenGL is written in C)!
+
+## Conclusion
+
+Okay, that's all. I'm not saying these to disparage the author, Joey de Vries. But there's really a lot of problems in the Breakout code. So I think it's necessary to point out the places in the code that need to improve. 
+
+Joey, sorry to you again.

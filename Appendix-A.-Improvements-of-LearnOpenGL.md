@@ -226,7 +226,7 @@ if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) // if Escape key is press
 }
 ```
 
-## 8. Overusing of OpenGL types
+## 7. Overusing of OpenGL types
 
 I found that the author likes to use OpenGL types instead of C++ types even though it's not needed. So when it's needed? I think if you need to pass a variable to an OpenGL function, then this variable should be declared as some OpenGL type. Otherwise, declare it with C++ types!
 

@@ -189,7 +189,7 @@ public:
 };
 ```
 
-Actually, the author wants to use `GameObject` to represent any object in the game. But to a brick that's too much. `Velocity` and `Rotation` is extra. Every brick has the same `Size`, so `Size` is extra. You can directly get the `Color` and `Sprite` from its ID (a destroyed block's ID is 0, a solid block's ID is 1, and so on), so they're extra. `IsSolid` and `Destroyed` are also extra... Finally, `Size` is extra too.
+Actually, the author wants to use `GameObject` to represent any object in the game. But to a brick that's too much. `Velocity` and `Rotation` is extra, since a brick can't move or rotate. Every brick has the same size, so `Size` is extra. You can directly get the `Color` and `Sprite` from its ID (a destroyed block's ID is 0, a solid block's ID is 1, and so on), so they're extra. `IsSolid` and `Destroyed` are also extra...
 
 Almost everything is extra! It seems like only a brick ID is needed.
 

@@ -237,6 +237,6 @@ Also I want to say, `GLboolean` is not a typedef of `bool`, but a typedef of `ch
 
 Okay, that's all.
 
-I'm not saying these to disparage the author, Joey de Vries. But there's really a lot of problems in the Breakout code. So I think it's necessary to point out the places in the code that need to improve. 
+I'm not saying these to disparage the author, Joey de Vries. Actually, I like his tutorial. But there's really a lot of problems in the Breakout code. So I think it's necessary to point out the places in the code that need to improve.
 
-Joey, sorry to you again. Hope you can correct them in the future! :)
+Joey, sorry to you again. Hope you can correct them! :)

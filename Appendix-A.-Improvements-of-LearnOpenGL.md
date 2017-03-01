@@ -233,8 +233,10 @@ I don't want to list any code now, you can find a lot examples in the previous c
 
 Also I want to say, `GLboolean` is not a typedef of `bool`, but a typedef of `char`, since there's no `bool` in C (OpenGL is written in C)!
 
-## Conclusion
+## Summary
 
-Okay, that's all. I'm not saying these to disparage the author, Joey de Vries. But there's really a lot of problems in the Breakout code. So I think it's necessary to point out the places in the code that need to improve. 
+Okay, that's all.
 
-Joey, sorry to you again.
+I'm not saying these to disparage the author, Joey de Vries. But there's really a lot of problems in the Breakout code. So I think it's necessary to point out the places in the code that need to improve. 
+
+Joey, sorry to you again. Hope you can correct them in the future! :)

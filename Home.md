@@ -25,7 +25,7 @@ This wiki is mainly a tutorial about how to implement this game on your own, not
 - 10. Render text
 
 ## Appendixes
-[A. Improvements of LearnOpenGL](https://github.com/CharlesDong/Breakout/wiki/Appendix-A.-Improvements-of-LearnOpenGL)
+- [A. Improvements of LearnOpenGL](https://github.com/CharlesDong/Breakout/wiki/Appendix-A.-Improvements-of-LearnOpenGL)
 
 # About
 Maybe you have already found out, this tutorial is similar to the Breakout (2D game) tutorial on LearnOpenGL (see https://learnopengl.com/). Actually I like the tutorials on LearnOpenGL. Among all the OpenGL tutorials, I like the ones on LearnOpenGL best. There's also a Breakout (2D game) tutorial on it. 

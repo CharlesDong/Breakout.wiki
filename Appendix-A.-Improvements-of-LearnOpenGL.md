@@ -114,9 +114,9 @@ public:
 
 If you learned a bit about C++ classes, you'll know that when passing an object it's recommanded to pass it by reference, not by value. If you pass an object by value, C++ will construct a new object that equals to the object you want to pass, and pass the new object. This will waste some time. But if you pass an object by reference C++ will directly pass the object itself!
 
-But thanks, today (Mar 1, 2017) when I read the LearnOpenGL Breakout tutorial, I found there aren't many problems like this. I thought maybe the author (Joey) had realized this problem. That's good.
+Luckily, there aren't many problems like these now (Mar 1, 2017).
 
-## 5. Not using 'const' qualifier on class methods
+## 5. The 'const' qualifier
 
 The following is the `Shader` class definition:
 
@@ -146,6 +146,8 @@ private:
 ```
 
 In this class, there's only an `ID` member, and only `Compile()` needs to change the value of `ID`. So the rest of the methods should add the `const` qualifier, because they don't need to change the value of `ID`!
+
+Also, I found that although now the author passes objects by references, but he uses normal references instead of const references. If you changed the value of an argument and this argument is a normal reference, it's value will be changed!
 
 ## 6. Memory wasting
 
@@ -177,7 +179,6 @@ class Brick
 {
 private:
     int id; // maybe even other smaller types, like 'char'
-    bool destroyed;
     // methods to query infomation by brick ID
     glm::vec3 getColor() const;
     ...

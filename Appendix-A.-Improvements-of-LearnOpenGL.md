@@ -234,9 +234,56 @@ I don't want to list any code now, you can find a lot examples in the previous c
 
 Also I want to say, `GLboolean` is not a typedef of `bool`, but a typedef of `char`, since there's no `bool` in C (OpenGL is written in C)!
 
+## 8. Overusing of STL
+
+C++ provides us with STL. Sometimes we need to use it because it brings us convenience. But I found that the author is a bit overusing it.
+
+For example, the author uses a `tuple` to store a collision state:
+
+```c++
+typedef std::tuple<GLboolean, Direction, glm::vec2> Collision;
+```
+
+And access its members like this (in `Game::DoCollisions()`):
+
+```c++
+Collision collision = CheckCollision(*Ball, box);
+if (std::get<0>(collision)) // if collision is true
+{
+    ...
+    Direction dir = std::get<1>(collision);
+    glm::vec2 diff = std::get<2>(collision);
+    ...
+}
+```
+
+Code such as `std::get<0>(collision)` are not straightforward at all! If I'm the author, maybe I'll use a simple `struct` to store the collision state:
+
+```c++
+struct Collision
+{
+    bool collided;
+    Direction direction;
+    glm::vec2 difference;
+};
+```
+
+Also in the `GameLevel` class, a `vector` is used to store the bricks:
+
+```c++
+class GameLevel
+{
+public:
+    std::vector<GameObject> Bricks;
+    ...
+}
+```
+
+In every level the number of bricks is fixed, but `vector` is used to simulate an array that has an uncertain length. So the `vector` shouldn't be used.
+
 ## Summary
 
-Okay, that's all.
+Okay, that's almost all.
 
 I'm not saying these to disparage the author, Joey de Vries. Actually, I like his tutorial. But there's really a lot of problems in the Breakout code. So I think it's necessary to point out the places in the code that need to improve.
 

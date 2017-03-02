@@ -205,7 +205,7 @@ public:
 };
 ```
 
-First, if you opened the GLFW 3 header some day (for any purpose, e.g. 'for fun'), you will find there's a constant called `GLFW_KEY_LAST` in it:
+First, if you opened the GLFW 3 header some day (for any purpose, e.g. 'for fun'), you will find there's a constant called `GLFW_KEY_LAST` in it, represents the biggest GLFW key code:
 
 ```c++
 #define GLFW_KEY_LAST GLFW_KEY_MENU

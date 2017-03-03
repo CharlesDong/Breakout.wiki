@@ -23,6 +23,7 @@ This wiki is mainly a tutorial about how to implement this game on your own, not
 
 - 9. Audio
 - 10. Render text
+- 11. Splash screen
 
 ## Appendixes
 - [A. Improvements of LearnOpenGL](https://github.com/CharlesDong/Breakout/wiki/Appendix-A.-Improvements-of-LearnOpenGL)

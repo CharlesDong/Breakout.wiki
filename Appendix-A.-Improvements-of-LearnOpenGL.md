@@ -268,6 +268,18 @@ struct Collision
 };
 ```
 
+And get collision information like this:
+
+```c++
+Collision collision = CheckCollision(*Ball, box);
+if (collision.collided)
+{
+    ...
+    // get the direction through collision.direction
+    // difference through collision.difference
+}
+```
+
 Also in the `GameLevel` class, a `vector` is used to store the bricks:
 
 ```c++

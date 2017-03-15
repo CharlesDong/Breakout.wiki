@@ -27,7 +27,7 @@ This wiki is mainly a tutorial about how to implement this game on your own, not
 
 ## Appendixes
 
-- [A. Improvements of LearnOpenGL](https://github.com/CharlesDong/Breakout/wiki/Appendix-A.-Improvements-of-LearnOpenGL)
+[A. Improvements of LearnOpenGL](https://github.com/CharlesDong/Breakout/wiki/Appendix-A.-Improvements-of-LearnOpenGL)
 
 # About
 

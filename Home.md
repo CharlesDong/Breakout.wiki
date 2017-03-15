@@ -6,24 +6,24 @@ This wiki is mainly a tutorial about how to implement this game on your own, not
 
 ## Basics
 
-- 0. Introduction
-- 1. Framework
-- 2. Render quads
-- 3. Levels
-- 4. Paddle and ball
-- 5. Collisions
+0. Introduction
+1. Framework
+2. Render quads
+3. Levels
+4. Paddle and ball
+5. Collisions
 
 ## Advanced
 
-- 6. Particles
-- 7. Post-processing
-- 8. Powerups
+6. Particles
+7. Post-processing
+8. Powerups
 
 ## Ending
 
-- 9. Audio
-- 10. Render text
-- 11. Splash screen
+9. Audio
+10. Render text
+11. Splash screen
 
 ## Appendixes
 
